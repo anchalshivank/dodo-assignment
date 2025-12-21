@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                INSERT INTO webhook_deliveries\n                (id, webhook_endpoint_id, transaction_id, payload, status, next_retry_at, correlation_id, trace_id)\n                VALUES ($1, $2, $3, $4, 'PENDING', NOW(), $5, $6)\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Jsonb",
+        "Varchar",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "36df26ab8d958b9cb4c7be8ad9d06b78a884bf4d8266d9df5b7a53f6068e9726"
+}

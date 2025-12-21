@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                INSERT INTO transactions (id, from_account_id, to_account_id, amount, transaction_type, description, correlation_id, trace_id)\n                VALUES ($1, NULL, $2, $3, 'CREDIT', $4, $5, $6)\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Numeric",
+        "Text",
+        "Varchar",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "3b735dbbec4d7348e315f9da15c46fd4bde05c7673b24962f6783c2ed3855800"
+}

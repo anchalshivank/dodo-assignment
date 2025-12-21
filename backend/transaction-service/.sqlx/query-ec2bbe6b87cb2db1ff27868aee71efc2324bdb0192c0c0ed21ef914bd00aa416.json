@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE api_keys\n        SET key_hash = $1, key_prefix = $2, correlation_id = $3, trace_id = $4\n        WHERE account_id = $5 AND is_active = true\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ec2bbe6b87cb2db1ff27868aee71efc2324bdb0192c0c0ed21ef914bd00aa416"
+}

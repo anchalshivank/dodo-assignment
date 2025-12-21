@@ -1,0 +1,56 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                SELECT wd.id, wd.webhook_endpoint_id, wd.payload, we.url, we.secret, wd.correlation_id, wd.trace_id\n                FROM webhook_deliveries wd\n                JOIN webhook_endpoints we ON wd.webhook_endpoint_id = we.id\n                WHERE wd.status = 'PENDING'\n                    AND wd.next_retry_at <= NOW()\n                    AND wd.attempts < 5\n                LIMIT 100\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "webhook_endpoint_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "payload",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 3,
+        "name": "url",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "secret",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 5,
+        "name": "correlation_id",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 6,
+        "name": "trace_id",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "3faad830c7dfdaf2c8deb41286572907b92cfffbb747d32f41077ac1ed34ca96"
+}

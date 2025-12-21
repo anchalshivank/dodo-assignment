@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="SqlDialectMappings">
+    <file url="file://$PROJECT_DIR$/.idea/queries/Query.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/backend/transaction-service/migrations/20251218140901_create_initial_schema.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/backend/transaction-service/migrations/20251218201438_add_password_to_accounts.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/backend/transaction-service/migrations/20251221132538_add_correlation_id.sql" dialect="PostgreSQL" />
+    <file url="PROJECT" dialect="PostgreSQL" />
+  </component>
+</project>

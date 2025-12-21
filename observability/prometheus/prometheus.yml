@@ -1,0 +1,21 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    cluster: 'dodo-dev'
+    replica: 'prometheus-1'
+
+scrape_configs:
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  - job_name: 'transaction-services'
+    static_configs:
+      - targets: ['transaction-services:3000']
+    metrics_path: '/metrics'
+    scrape_interval: 10s
+
+  - job_name: 'alloy'
+    static_configs:
+      - targets: ['alloy:12345']

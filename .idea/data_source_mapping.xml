@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DataSourcePerFileMappings">
+    <file url="file://$PROJECT_DIR$/.idea/queries/Query.sql" value="c0e59fa0-1102-42e4-a773-7a298f570272" />
+    <file url="file://$PROJECT_DIR$/backend/transaction-service/migrations/20251221132538_add_correlation_id.sql" value="c0e59fa0-1102-42e4-a773-7a298f570272" />
+    <file url="file://$PROJECT_DIR$/backend/transaction-service/src/repositories/account.rs" value="c0e59fa0-1102-42e4-a773-7a298f570272" />
+  </component>
+</project>

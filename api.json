@@ -1,0 +1,537 @@
+{
+	"info": {
+		"_postman_id": "be75efbf-e43f-4630-bc76-d3eef1470744",
+		"name": "dodo",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "11161676"
+	},
+	"item": [
+		{
+			"name": "auth",
+			"item": [
+				{
+					"name": "signup 1",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Parse the JSON response",
+									"const response = pm.response.json();",
+									"",
+									"// Extract the access token",
+									"const accessToken = response.data.access_token;",
+									"",
+									"// Save to environment variable",
+									"pm.environment.set(\"access_token\", accessToken);",
+									"pm.environment.set(\"API_KEY\", response.data.api_key);",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"business_name\": \"Shivank Pvt Ltd\",\n  \"email\": \"s1@dodo.com\",\n  \"password\": \"SecurePass123!\",\n  \"phone_number\": \"+919999999999\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{auth_domain}}/api/v1/auth/signup",
+							"host": [
+								"{{auth_domain}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"auth",
+								"signup"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "login 2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Parse the JSON response",
+									"const response = pm.response.json();",
+									"",
+									"// Extract the access token",
+									"const accessToken = response.data.access_token;",
+									"",
+									"// Save to environment variable",
+									"pm.environment.set(\"access_token\", accessToken);",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\":\"shivank\",\n    \"email\":\"a1@dodo.com\",\n    \"password\":\"SecurePass123!\",\n    \"phone\":\"9667943369\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{auth_domain}}/api/v1/auth/login",
+							"host": [
+								"{{auth_domain}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "generate_api_key",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Extract API key from response and save to environment",
+									"const response = pm.response.json();",
+									"",
+									"if (response.data) {",
+									"    const apiKey = response.data;",
+									"    ",
+									"    // Save to environment variable",
+									"    pm.environment.set(\"API_KEY\", apiKey);",
+									"    ",
+									"    ",
+									"    // Set as a global variable for immediate use",
+									"    pm.globals.set(\"CURRENT_API_KEY\", apiKey);",
+									"    ",
+									"} else {",
+									"    console.error(\"❌ No 'data' field in response\");",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "sk_live_23c50a80-4c13-4b73-a3d2-962c586dcda1_cBmsNFZVOvde4uJcQdB61js-px1Rq2bh43xFxo5CW_s",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{auth_domain}}/api/v1/auth/generate_api_key",
+							"host": [
+								"{{auth_domain}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"auth",
+								"generate_api_key"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "account",
+			"item": [
+				{
+					"name": "get_account",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-api-key",
+								"value": "{{API_KEY}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{auth_domain}}/api/v1/accounts/me",
+							"host": [
+								"{{auth_domain}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"accounts",
+								"me"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get_balance",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-api-key",
+								"value": "{{API_KEY}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{auth_domain}}/api/v1/accounts/balance",
+							"host": [
+								"{{auth_domain}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"accounts",
+								"balance"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get_all_accounts",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-api-key",
+								"value": "{{API_KEY}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{auth_domain}}/api/v1/accounts/all",
+							"host": [
+								"{{auth_domain}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"accounts",
+								"all"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "transaction",
+			"item": [
+				{
+					"name": "credit 1",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "x-api-key",
+								"value": "{{API_KEY}}",
+								"type": "text"
+							},
+							{
+								"key": "Idempotency-Key",
+								"value": "key1",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"to_account_id\": \"4e731eff-8808-4b94-992a-afd623b3fa1d\",\n    \"amount\": 500.0\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{auth_domain}}/api/v1/user/transactions/credit",
+							"host": [
+								"{{auth_domain}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"user",
+								"transactions",
+								"credit"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "debit",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"from_account_id\": \"0315c631-ee0e-4665-af56-5c3824c1dc5d\",\n    \"amount\": 500.0\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{auth_domain}}/api/v1/transactions/debit",
+							"host": [
+								"{{auth_domain}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"transactions",
+								"debit"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "transfer1 -> 2",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "x-api-key",
+								"value": "{{API_KEY}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"from_account_id\": \"4e731eff-8808-4b94-992a-afd623b3fa1d\",\n    \"to_account_id\": \"2d86cafe-63dd-427f-ac00-63415e85ac69\",\n    \"amount\": 250.0\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{auth_domain}}/api/v1/user/transactions/transfer",
+							"host": [
+								"{{auth_domain}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"user",
+								"transactions",
+								"transfer"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "webhook",
+			"item": [
+				{
+					"name": "register_webhook",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "x-api-key",
+								"value": "{{API_KEY}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"url\": \"https://webhook.site/5d484a84-1137-4f8c-8927-0662713b8108\",\n    \"secret\": \"Secret\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{auth_domain}}/api/v1/webhooks",
+							"host": [
+								"{{auth_domain}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"webhooks"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{auth_domain}}/api/v1/webhooks/6614b2a1-3eb0-493f-86c4-715b94e36ac3",
+							"host": [
+								"{{auth_domain}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"webhooks",
+								"6614b2a1-3eb0-493f-86c4-715b94e36ac3"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "https://webhook.site/5d484a84-1137-4f8c-8927-0662713b8108",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://webhook.site/5d484a84-1137-4f8c-8927-0662713b8108",
+							"protocol": "https",
+							"host": [
+								"webhook",
+								"site"
+							],
+							"path": [
+								"5d484a84-1137-4f8c-8927-0662713b8108"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "API_KEY_HEADER",
+			"value": ""
+		}
+	]
+}

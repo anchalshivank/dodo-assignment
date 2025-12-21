@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                UPDATE webhook_deliveries\n                SET status = 'DELIVERED',\n                    last_attempt_at = NOW(),\n                    response_status_code = $1,\n                    attempts = attempts + 1,\n                    correlation_id = $2,\n                    trace_id = $3\n                WHERE id = $4\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int4",
+        "Varchar",
+        "Varchar",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a228c495f2bf559a8b1999d22d27c09808703a5f5f2a5e98df46facf4687eb45"
+}

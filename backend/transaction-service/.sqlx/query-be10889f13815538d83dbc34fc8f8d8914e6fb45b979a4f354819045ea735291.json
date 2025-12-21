@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                DELETE FROM webhook_endpoints\n                WHERE id = $1 AND account_id = $2\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "be10889f13815538d83dbc34fc8f8d8914e6fb45b979a4f354819045ea735291"
+}
